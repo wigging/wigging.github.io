@@ -2,12 +2,33 @@
 
 html {
   color-scheme: light dark;
-  --page-background: light-dark(rgb(249, 249, 249), Canvas);
-  --site-border: 1px solid light-dark(#cccccc, #555555);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  --page-background: #f9f9f9;
+  --text-rgb: 0 0 0;
+  --site-border: 1px solid #cccccc;
+  --link-color: #0d6efd;
+  --link-hover-color: #0a58ca;
+  --code-color: #d63384;
+  --code-border-color: #e6e6e6;
+}
+
+@media (prefers-color-scheme: dark) {
+  html {
+    --page-background: #121212;
+    --text-rgb: 255 255 255;
+    --site-border: 1px solid #555555;
+    --link-color: #6ea8fe;
+    --link-hover-color: #8bb9fe;
+    --code-color: #e685b5;
+    --code-border-color: #252930;
+  }
 }
 
 body {
+  margin: 0.5rem;
   background-color: var(--page-background);
+  color: rgb(var(--text-rgb));
   font-family: system-ui;
   font-size: 1.1rem;
   line-height: 1.6;
@@ -32,23 +53,28 @@ h3 {
 
 a,
 a:visited {
-  color: light-dark(#0d6efd, #6ea8fe);
+  color: var(--link-color);
   text-decoration: none;
 }
 
 a:hover {
-  color: light-dark(#0a58ca, #8bb9fe);
+  color: var(--link-hover-color);
   text-decoration: underline dotted;
 }
 
+pre,
 code {
-  color: light-dark(#d63384, #e685b5);
+  font-family: monospace;
+}
+
+code {
+  color: var(--code-color);
   font-size: 0.95rem;
   word-wrap: break-word;
 }
 
 pre code {
-  border: 1px solid light-dark(#e6e6e6, #252930);
+  border: 1px solid var(--code-border-color);
   border-radius: 0.5rem;
 }
 
@@ -101,9 +127,8 @@ header h1::before {
   content: "";
   flex: none;
   width: 1.125em;
-  aspect-ratio: 1;
-  background-color: currentColor;
-  mask: url("gw.svg") center / contain no-repeat;
+  height: 1.125em;
+  background: url("gw.svg") center / contain no-repeat;
 }
 
 .nav-toggle {
@@ -112,11 +137,10 @@ header h1::before {
 
 nav ol {
   display: flex;
-  justify-content: left;
   gap: 1rem;
   list-style: none;
-  margin-top: 0.5rem;
-  padding-left: 0;
+  margin: 0.5rem 0 1em;
+  padding: 0;
 }
 
 @media (max-width: 600px) {
@@ -137,6 +161,8 @@ nav ol {
 
   .nav-toggle {
     display: block;
+    -webkit-appearance: none;
+    appearance: none;
     padding: 0.4rem;
     border: var(--site-border);
     border-radius: 0.3rem;
@@ -153,6 +179,7 @@ nav ol {
 
   nav ol {
     position: absolute;
+    top: 100%;
     right: 0;
     z-index: 1;
     display: none;
@@ -198,7 +225,7 @@ nav ol {
 .link-shelves p,
 .note-year p {
   margin: 0.125rem 0 0;
-  color: color-mix(in srgb, currentColor 72%, transparent);
+  color: rgb(var(--text-rgb) / 72%);
   font-size: 1rem;
   line-height: 1.45;
 }
@@ -262,13 +289,12 @@ nav ol {
   margin: 0;
   font-size: 1.1rem;
   line-height: 1.35;
-  text-wrap: pretty;
 }
 
 .publication p,
 .talk p {
   margin: 0.25rem 0 0;
-  color: color-mix(in srgb, currentColor 65%, transparent);
+  color: rgb(var(--text-rgb) / 65%);
   line-height: 1.5;
 }
 
