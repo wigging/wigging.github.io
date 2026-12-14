@@ -119,7 +119,48 @@ header h1::before {
   flex: none;
   width: 1.125em;
   height: 1.125em;
-  background: url("gw.svg") center / contain no-repeat;
+  clip-path: circle(48.4375%);
+  background: linear-gradient(125deg, #ff57de, #8422ff, #215aff, #00fff5);
+}
+
+@property --gw-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@supports (width: calc(1px * cos(0deg))) {
+  header h1::before {
+    /* Keep the cyan and pink highlights on opposite sides of the circle. */
+    --x: calc(34% * cos(var(--gw-angle)));
+    --y: calc(32% * sin(var(--gw-angle)));
+    background:
+      radial-gradient(
+        ellipse 69% 66% at calc(50% + var(--x)) calc(50% + var(--y)),
+        #00fff5,
+        #00d7ffad 38%,
+        transparent 92%
+      ),
+      radial-gradient(
+        ellipse 73% 66% at calc(50% - var(--x)) calc(50% - var(--y)),
+        #ff57de,
+        #fc20daca 35%,
+        transparent 88%
+      ),
+      linear-gradient(calc(125deg + var(--gw-angle)), #215aff 15%, #4623d9 48%, #8422ff 86%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    header h1::before {
+      animation: gw-drift 15s linear -1.3s infinite;
+    }
+  }
+}
+
+@keyframes gw-drift {
+  to {
+    --gw-angle: 1turn;
+  }
 }
 
 .nav-toggle {
