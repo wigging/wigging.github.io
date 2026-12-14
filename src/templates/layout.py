@@ -20,7 +20,19 @@ from htmlkit import (
     nav,
     ol,
     script,
+    span,
     title,
+)
+
+SITE_NAME = "Gavin Wiggins"
+SITE_HEADING = h1(
+    [
+        span(letter, data_a=first, data_b=second) if letter != " " else " "
+        for letter, first, second in zip(
+            SITE_NAME, "6@V!h M19q!x5", "C471π W!q61h$", strict=True
+        )
+    ],
+    aria_label=SITE_NAME,
 )
 
 MENU_ICON = Raw("""<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
@@ -77,27 +89,27 @@ def layout(content: Child, *, note: bool = False) -> Element:
         head(
             meta(charset="UTF-8"),
             meta(name="viewport", content="width=device-width, initial-scale=1"),
-            title("Gavin Wiggins"),
+            title(SITE_NAME),
             link(href=f"{prefix}gw.svg", rel="icon", type="image/svg+xml", sizes="any"),
             link(
                 href=f"{prefix}feed.json",
                 rel="alternate",
                 type="application/feed+json",
-                title="Gavin Wiggins",
+                title=SITE_NAME,
             ),
             link(
                 href=f"{prefix}rss.xml",
                 rel="alternate",
                 type="application/rss+xml",
-                title="Gavin Wiggins",
+                title=SITE_NAME,
             ),
             link(href=f"{prefix}styles.css", rel="stylesheet"),
             HIGHLIGHT_ASSETS if note else None,
         ),
         body(
-            header(h1("Gavin Wiggins"), navigation(prefix or "./")),
+            header(SITE_HEADING, navigation(prefix or "./")),
             main(content),
-            footer("© 2026 Gavin Wiggins"),
+            footer(f"© 2026 {SITE_NAME}"),
             script("hljs.highlightAll();") if note else None,
             script(src=f"{prefix}navigation.js"),
         ),

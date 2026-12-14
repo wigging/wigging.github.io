@@ -107,59 +107,104 @@ header {
 }
 
 header h1 {
-  display: flex;
-  align-items: center;
-  gap: 0.3em;
   font-size: clamp(1.5rem, 8.5vw, 2em);
   margin-bottom: 0;
 }
 
-header h1::before {
-  content: "";
-  flex: none;
-  width: 1.125em;
-  height: 1.125em;
-  clip-path: circle(48.4375%);
-  background: linear-gradient(125deg, #ff57de, #8422ff, #215aff, #00fff5);
+/* Resolve one shared cycle length so all letters stay in sync. */
+@property --gw-cycle {
+  syntax: "<time>";
+  inherits: true;
+  initial-value: 9s;
 }
 
-@property --gw-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-@supports (width: calc(1px * cos(0deg))) {
-  header h1::before {
-    /* Keep the cyan and pink highlights on opposite sides of the circle. */
-    --x: calc(34% * cos(var(--gw-angle)));
-    --y: calc(32% * sin(var(--gw-angle)));
-    background:
-      radial-gradient(
-        ellipse 69% 66% at calc(50% + var(--x)) calc(50% + var(--y)),
-        #00fff5,
-        #00d7ffad 38%,
-        transparent 92%
-      ),
-      radial-gradient(
-        ellipse 73% 66% at calc(50% - var(--x)) calc(50% - var(--y)),
-        #ff57de,
-        #fc20daca 35%,
-        transparent 88%
-      ),
-      linear-gradient(calc(125deg + var(--gw-angle)), #215aff 15%, #4623d9 48%, #8422ff 86%);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    header h1::before {
-      animation: gw-drift 15s linear -1.3s infinite;
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (animation-duration: random(8s, 10s)) {
+    header h1 {
+      --gw-cycle: random(8s, 10s);
     }
   }
+
+  header h1 span {
+    position: relative;
+    display: inline-block;
+    animation-name: gw-hide-letter;
+  }
+
+  /* Each letter changes for 3% of the cycle. Stagger three groups over 500ms. */
+  header h1 span:nth-child(3n + 1) {
+    --lag: calc(500ms - var(--gw-cycle, 9s) * 0.03);
+  }
+
+  header h1 span:nth-child(3n + 2) {
+    --lag: calc(250ms - var(--gw-cycle, 9s) * 0.015);
+  }
+
+  header h1 span::before,
+  header h1 span::after {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    color: var(--text-color);
+    opacity: 0;
+    animation-name: gw-show-symbol;
+  }
+
+  header h1 span::before {
+    content: attr(data-a);
+    text-shadow:
+      0.09em -0.025em #ff305dbd,
+      -0.06em 0.04em #00cc84ba,
+      0 -0.04em #326affba;
+  }
+
+  header h1 span::after {
+    content: attr(data-b);
+    --offset: calc(var(--gw-cycle, 9s) * 0.015);
+    text-shadow:
+      -0.07em 0.035em #ff305dba,
+      0.02em 0 #00cc84ba,
+      0.08em 0.02em #326affba;
+  }
+
+  header h1 span,
+  header h1 span::before,
+  header h1 span::after {
+    animation-duration: var(--gw-cycle, 9s);
+    animation-delay: calc(320ms + var(--lag, 0ms) + var(--offset, 0ms));
+    animation-timing-function: step-end;
+    animation-iteration-count: infinite;
+  }
 }
 
-@keyframes gw-drift {
-  to {
-    --gw-angle: 1turn;
+@keyframes gw-hide-letter {
+  0%,
+  26%,
+  69% {
+    color: transparent;
+  }
+
+  3%,
+  29%,
+  72%,
+  100% {
+    color: var(--text-color);
+  }
+}
+
+@keyframes gw-show-symbol {
+  0%,
+  26%,
+  69% {
+    opacity: 1;
+  }
+
+  1.5%,
+  27.5%,
+  70.5%,
+  100% {
+    opacity: 0;
   }
 }
 
