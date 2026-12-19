@@ -90,7 +90,9 @@ def layout(content: Child, *, note: bool = False) -> Element:
             meta(charset="UTF-8"),
             meta(name="viewport", content="width=device-width, initial-scale=1"),
             title(SITE_NAME),
-            link(href=f"{prefix}gw.svg", rel="icon", type="image/svg+xml", sizes="any"),
+            link(href=f"{prefix}favicon.ico", rel="icon", sizes="32x32"),
+            link(href=f"{prefix}icon.svg", rel="icon", type="image/svg+xml"),
+            link(href=f"{prefix}apple-touch-icon.png", rel="apple-touch-icon"),
             link(
                 href=f"{prefix}feed.json",
                 rel="alternate",
