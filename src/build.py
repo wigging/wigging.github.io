@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.14"
 # dependencies = [
-#     "htmlkit==26.11.1",
+#     "htmlkit==26.12.1",
 #     "livereload==2.7.1",
 #     "markdown>=3.10.3",
 # ]
